@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0-windows7.0</TargetFramework>
+		<Nullable>disable</Nullable>
+		<UseWPF>true</UseWPF>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<OutputPath Condition="'$(Configuration)' == 'Debug'">..\..\Exe\Debug\</OutputPath>
+		<OutputPath Condition="'$(Configuration)' == 'Release'">..\..\Exe\Release\</OutputPath>
+		<!-- 不使用目标框架子目录 -->
+		<AppendRuntimeIdentifierInOutputPath>false</AppendRuntimeIdentifierInOutputPath>
+		<AppendConfigurationToOutputPath>false</AppendConfigurationToOutputPath>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Base\Base.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+		<Reference Include="halcondotnetxl">
+			<HintPath>..\..\07Dll\halcondotnetxl.dll</HintPath>
+		</Reference>
+		<Reference Include="MvCameraControl.Net">
+			<HintPath>..\..\07Dll\MvCameraControl.Net.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Serializer\" />
+	</ItemGroup>
+
+</Project>

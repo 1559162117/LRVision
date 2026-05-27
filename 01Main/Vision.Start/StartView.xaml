@@ -1,0 +1,172 @@
+﻿<Window
+    x:Class="Vision.Start.StartView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Avalon="https://github.com/Dirkster99/AvalonDock"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:local="clr-namespace:Vision.Start"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mainLayout="clr-namespace:MainLayout;assembly=MainLayout"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sysLayout="clr-namespace:MainLayout;assembly=MainLayout"
+    Title="StartView"
+    Width="1200"
+    Height="800"
+    AllowsTransparency="True"
+    Background="Transparent"
+    BorderBrush="Transparent"
+    FontSize="13"
+    WindowStartupLocation="CenterScreen"
+    WindowStyle="None"
+    mc:Ignorable="d">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Closing">
+            <i:InvokeCommandAction Command="{Binding MainWindowClosingCommand}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+
+    <Border
+        Margin="8"
+        Background="{StaticResource BorderBG}"
+        Effect="{StaticResource BorderEffect}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30" />
+                <RowDefinition />
+                <RowDefinition Height="20" />
+            </Grid.RowDefinitions>
+            <Border
+                x:Name="header"
+                Grid.Row="0"
+                Background="Transparent">
+                <mainLayout:HeaderView />
+            </Border>
+
+            <!--<Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="5*" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition Width="2*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="3*" />
+                    <RowDefinition Height="auto" />
+                    <RowDefinition Height="3*" />
+                </Grid.RowDefinitions>
+
+                <Border Grid.Column="0"
+                        Grid.Row="0"
+                        Margin="2"
+                        BorderThickness="1"
+                        BorderBrush="#aa1e1e1e"
+                        VerticalAlignment="Stretch"
+                        HorizontalAlignment="Stretch">
+                    <sysLayout:DisplayView Name="dispView"
+                                           VerticalAlignment="Stretch"
+                                           HorizontalAlignment="Stretch" />
+                </Border>
+
+
+                <GridSplitter Grid.Column="0"
+                              Grid.Row="1"
+                              Height="4"
+                              HorizontalAlignment="Stretch"
+                              Background="Transparent" />
+
+                <sysLayout:LogView Name="logView"
+                                   Grid.Column="0"
+                                   Grid.Row="2"
+                                   VerticalAlignment="Stretch"
+                                   HorizontalAlignment="Stretch" />
+
+                <GridSplitter Grid.Column="1"
+                              Grid.RowSpan="3"
+                              Width="4"
+                              HorizontalAlignment="Stretch"
+                              Background="Transparent" />
+
+                <sysLayout:FlowEditorView Name="flowEditorView"
+                                          Grid.Column="2"
+                                          Grid.RowSpan="3"
+                                          VerticalAlignment="Stretch"
+                                          HorizontalAlignment="Stretch" />
+
+                <GridSplitter Grid.Column="3"
+                              Grid.RowSpan="3"
+                              Width="4"
+                              HorizontalAlignment="Stretch"
+                              Background="Transparent" />
+
+                <sysLayout:VisionKitView Name="visionKitView"
+                                         Grid.Column="4"
+                                         Grid.RowSpan="3"
+                                         VerticalAlignment="Stretch"
+                                         HorizontalAlignment="Stretch"
+                                         DispView="{Binding ElementName=dispView}"
+                                         FlowEView="{Binding ElementName=flowEditorView}" />
+            </Grid>-->
+
+
+
+
+
+            <Avalon:DockingManager x:Name="dockManager" Grid.Row="1">
+                <LayoutRoot>
+                    <LayoutPanel Orientation="Horizontal">
+                        <LayoutPanel DockWidth="7*" Orientation="Vertical">
+                            <LayoutAnchorablePane DockHeight="7*">
+                                <LayoutAnchorable
+                                    Title="视图显示"
+                                    CanAutoHide="False"
+                                    CanClose="False"
+                                    CanFloat="True"
+                                    CanHide="False">
+                                    <sysLayout:DisplayView Name="dispView" />
+                                </LayoutAnchorable>
+                            </LayoutAnchorablePane>
+                            <LayoutAnchorablePane DockHeight="2*">
+                                <LayoutAnchorable
+                                    Title="日志显示"
+                                    CanAutoHide="False"
+                                    CanClose="False"
+                                    CanFloat="False"
+                                    CanHide="False">
+                                    <sysLayout:LogView Name="logView" />
+                                </LayoutAnchorable>
+                            </LayoutAnchorablePane>
+                        </LayoutPanel>
+                        <LayoutPanel DockWidth="2*" Orientation="Horizontal">
+                            <LayoutAnchorablePane CanRepositionItems="False" DockWidth="*">
+                                <LayoutAnchorable
+                                    Title="流程编辑器"
+                                    CanAutoHide="False"
+                                    CanClose="False"
+                                    CanFloat="False"
+                                    CanHide="False">
+                                    <sysLayout:FlowEditorView Name="flowEditorView" />
+                                </LayoutAnchorable>
+                            </LayoutAnchorablePane>
+                            <LayoutAnchorablePane DockWidth="*">
+                                <LayoutAnchorable
+                                    Title="视觉工具箱"
+                                    CanAutoHide="False"
+                                    CanClose="False"
+                                    CanFloat="False"
+                                    CanHide="False">
+                                    <sysLayout:VisionKitView
+                                        Name="visionKitView"
+                                        DispView="{Binding ElementName=dispView}"
+                                        FlowEView="{Binding ElementName=flowEditorView}" />
+                                </LayoutAnchorable>
+                            </LayoutAnchorablePane>
+                        </LayoutPanel>
+                    </LayoutPanel>
+                </LayoutRoot>
+            </Avalon:DockingManager>
+
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows7.0</TargetFramework>
+		<Nullable>disable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+		
+		
+		<OutputPath Condition="'$(Configuration)' == 'Debug'">..\..\Exe\Debug\</OutputPath>
+		<OutputPath Condition="'$(Configuration)' == 'Release'">..\..\Exe\Release\</OutputPath>
+
+		<!-- 不使用目标框架子目录 -->
+		<AppendRuntimeIdentifierInOutputPath>false</AppendRuntimeIdentifierInOutputPath>
+		<AppendConfigurationToOutputPath>false</AppendConfigurationToOutputPath>
+		<!--不追加框架目录-->
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<!--表示并不是独立的exe 意思就是依赖目标电脑上的运行时,自己并不包含所需的运行时和程序集-->
+		<SatelliteResourceLanguages>zh-CN</SatelliteResourceLanguages>
+		<!--避免生成较多的文化文件夹-->
+		<SelfContained>false</SelfContained>
+
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Update="NLog.config">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Image\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\..\02Core\MainLayout\MainLayout.csproj" />
+	</ItemGroup>
+
+</Project>

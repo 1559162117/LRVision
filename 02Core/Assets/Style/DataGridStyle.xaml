@@ -1,0 +1,34 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--  头样式  -->
+    <Style x:Key="DataGridColumnHeaderStyle" TargetType="DataGridColumnHeader">
+        <Setter Property="Background" Value="#acacac" />
+        <Setter Property="BorderBrush" Value="{Binding RelativeSource={RelativeSource Mode=Self}, Path=Foreground}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Height" Value="25" />
+        <Setter Property="Padding" Value="5,2" />
+    </Style>
+
+    <!--  行样式（包含普通状态和选中状态）  -->
+    <Style TargetType="DataGridRow">
+        <Setter Property="Height" Value="25" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Style.Triggers>
+            <!--  选中时的行样式  -->
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="#FF3399FF" />
+                <Setter Property="Foreground" Value="White" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <!--  单元格样式（可选，用于控制内部边距等）  -->
+    <Style TargetType="DataGridCell">
+        <Setter Property="BorderThickness" Value="0" />
+        <!--  不继承行选中背景，让行触发器生效  -->
+        <Setter Property="Background" Value="Transparent" />
+        <!--  关键设置：单元格文本水平居中  -->
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+
+</ResourceDictionary>

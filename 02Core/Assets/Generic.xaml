@@ -1,0 +1,13 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/Assets;component/Color.xaml" />
+        <ResourceDictionary Source="/Assets;component/Style/Controls.xaml" />
+        <ResourceDictionary Source="/Assets;component/Style/ControlStyle.xaml" />
+        <ResourceDictionary Source="/Assets;component/Converters/Converter.xaml" />
+        <ResourceDictionary Source="/Assets;component/Style/SearchTextBoxStyle.xaml" />
+        <ResourceDictionary Source="/Assets;component/Style/GroupBox.xaml" />
+        <ResourceDictionary Source="/Assets;component/Style/TabControlStyle.xaml" />
+        <ResourceDictionary Source="/Assets;component/Style/DataGridStyle.xaml" />
+        <ResourceDictionary Source="/Assets;component/Style/NumericUpDownStyle.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

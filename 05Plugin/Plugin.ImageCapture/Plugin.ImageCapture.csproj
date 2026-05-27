@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0-windows7.0</TargetFramework>
+		<Nullable>disable</Nullable>
+		<UseWPF>true</UseWPF>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<OutputPath Condition="'$(Configuration)' == 'Debug'">..\..\Exe\Debug\Plugins\</OutputPath>
+		<OutputPath Condition="'$(Configuration)' == 'Release'">..\..\Exe\Release\Plugins\</OutputPath>
+		<!-- 不使用目标框架子目录 -->
+		<AppendRuntimeIdentifierInOutputPath>false</AppendRuntimeIdentifierInOutputPath>
+		<AppendConfigurationToOutputPath>false</AppendConfigurationToOutputPath>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<!-- 添加这行：全局禁止复制引用 -->
+
+		<ProduceOnlyReferenceAssembly>false</ProduceOnlyReferenceAssembly>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\02Core\Assets\Assets.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="halcondotnetxl">
+			<HintPath>..\..\07Dll\halcondotnetxl.dll</HintPath>
+			<!-- 添加这行，阻止复制到输出目录 -->
+			<Private>False</Private>
+		</Reference>
+	</ItemGroup>
+
+</Project>
